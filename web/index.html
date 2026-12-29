@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Dwell bench</title>
+  <link rel="stylesheet" href="/bench.css">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+</head>
+<body>
+  <header class="page-header">
+    <h1><span class="wordmark">Dwell</span></h1>
+    <nav aria-label="global navigation">
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/bench">Bench</a></li>
+        <li><a href="/setup">Setup</a></li>
+      </ul>
+    </nav>
+    <button aria-label="new check" class="toolbar-btn" onclick="newCheck()">+ New check</button>
+  </header>
+
+  <main class="page-main">
+    <section id="home" class="home-screen">
+      <h2>Welcome to Dwell</h2>
+      <p>Your film dwell-time and contrast bench. Select <a href="/bench">Bench</a> to begin.</p>
+    </section>
+
+    <section id="bench" class="bench-screen" hidden>
+      <header class="bench-header">
+        <h2>Bench</h2>
+        <nav aria-label="bench navigation">
+          <ul>
+            <li><a href="#" onclick="refreshBench()">Refresh</a></li>
+            <li><a href="#" onclick="newCheck()">+ New check</a></li>
+          </ul>
+        </nav>
+      </header>
+
+      <div class="bench-layout">
+        <!-- Filmm strip / hero -->
+        <div class="hero-viewport">
+          <video id="hero-video" playsinline muted preload="metadata"></video>
+          <div class="hero-overlay">
+            <div class="finding-rail-hero">
+              <div id="hero-status" class="status-chip"></div>
+            </div>
+          </div>
+          <div class="hero-scrubber">
+            <input type="range" min="0" max="100" value="0" step="1" aria-label="film scrub">
+          </div>
+        </div>
+
+        <!-- Findings rail -->
+        <aside class="findings-rail">
+          <header class="rail-header">
+            <h3>Findings</h3>
+            <span class="rail-badge" id="rail-badge">0</span>
+          </header>
+          <ul id="findings-list" class="findings-list">
+            <li class="empty" id="no-findings">No findings yet.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="report" class="report-screen" hidden>
+      <header class="report-header">
+        <h2>Report</h2>
+        <nav aria-label="report navigation">
+          <ul>
+            <li><a href="#" onclick="goBack()">← Back to bench</a></li>
+          </ul>
+        </nav>
+      </header>
+      <article id="report-content" class="report-content"></article>
+    </section>
+  </main>
+
+  <script src="/bench.js"></script>
+</body>
+</html>

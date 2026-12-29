@@ -1,0 +1,36 @@
+# Dwell — never commit secrets or generated media
+.env
+.env.local
+.env.*.local
+*.log
+*.log.*
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+*.db-sou
+.coverage
+.pytest_cache/
+.tox/
+node_modules/
+*.map
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+
+# Sample media and generated film: not committed
+sample/frames_gen/
+sample/*.mp4
+sample/*.mov
+sample/*.avi
+sample/generated/

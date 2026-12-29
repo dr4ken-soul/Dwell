@@ -1,0 +1,84 @@
+{
+  "sample": true,
+  "note": "Sample film with faults planted on purpose. Dwell sample report.",
+  "film": "dwell-sample-film.mp4",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "cards": [
+    {
+      "card": "C1",
+      "kind": "pass",
+      "text": "DWELL SAMPLE FILM",
+      "start": 0.0,
+      "end": 2.0,
+      "words": 3,
+      "required": 1.45,
+      "expected": "pass"
+    },
+    {
+      "card": "C2",
+      "kind": "fail",
+      "text": "Your film is ready",
+      "start": 2.0,
+      "end": 3.2,
+      "words": 4,
+      "required": 1.8,
+      "expected": "fail",
+      "note": "fast card, held 1.2s"
+    },
+    {
+      "card": "C3",
+      "kind": "caution",
+      "text": "Close to the edge",
+      "start": 3.2,
+      "end": 4.7,
+      "words": 4,
+      "required": 1.8,
+      "expected": "caution",
+      "note": "within 20 percent below required"
+    },
+    {
+      "card": "C4",
+      "kind": "crop",
+      "text": "Shipping Thursday",
+      "start": 4.7,
+      "end": 6.7,
+      "words": 2,
+      "required": 1.1,
+      "expected": "pass_dwell_crop_fail",
+      "note": "text at left edge, outside 9:16, 1:1 and 4:5 crops"
+    },
+    {
+      "card": "C5",
+      "kind": "contrast",
+      "text": "Read me if you can",
+      "start": 6.7,
+      "end": 9.1,
+      "words": 5,
+      "required": 2.15,
+      "expected": "pass_dwell_contrast_fail",
+      "note": "grey text on grey, below 3:1"
+    },
+    {
+      "card": "C6",
+      "kind": "pass",
+      "text": "Every word, given its time",
+      "start": 9.1,
+      "end": 11.6,
+      "words": 5,
+      "required": 2.15,
+      "expected": "pass"
+    },
+    {
+      "card": "C7",
+      "kind": "pass",
+      "text": "DWELL SAMPLE",
+      "start": 11.6,
+      "end": 12.9,
+      "words": 2,
+      "required": 1.1,
+      "expected": "pass"
+    }
+  ]
+}
