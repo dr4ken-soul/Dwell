@@ -60,7 +60,7 @@ section. Agent and connector material therefore sits inside sections 1, 5, 6,
 | Industrial utilitarian plus cinematic, Space Grotesk, Inter, JetBrains Mono, hand-authored inline SVG icons | approved | Gate 6 | Confirmed |
 | Hybrid premium backgrounds, real device showcase, wordmark only, no generated imagery | approved | Gate 7 | Confirmed |
 | Python plus vanilla web, CSS custom properties, native CSS and WAAPI | approved | Gate 8 | Confirmed |
-| Fly, Box and Gemini accounts plan-approved only, no card, explicit go each at implementation | approved | Gate 8 | Accounts do not exist yet |
+| Fly, Box and Groq accounts plan-approved only, no card, explicit go each at implementation | approved | Gate 8 | Accounts do not exist yet |
 | Frame extraction and OCR pipeline ran locally and read burned-in text | approved | Gate 1 proof | Local test only, no end-to-end run yet |
 | Exact route paths, endpoint shapes, data field names | proposed | This blueprint | Approved as proposed values at Gate 9; finalised at build time |
 | Exact copy beyond the Gate 0 promise | proposed | Gate 3 copy rule | Draft copy approved at Gate 9 as part of the documents |
@@ -86,7 +86,7 @@ section. Agent and connector material therefore sits inside sections 1, 5, 6,
         +--> [Owner browser: full bench]
         +--> [Client or judge browser: read-only share bench]
         |
-[Sprites Gemini connector: conversation answers only, key off Sprite]
+[Groq connector (api.groq.com): conversation answers only, key off Sprite]
 ```
 
 - The Sprite agent owns: watching for new films through the Box connector,
@@ -96,15 +96,15 @@ section. Agent and connector material therefore sits inside sections 1, 5, 6,
 - Box owns: film storage, intake folder, report and summary archive. Dwell
   reads films and writes reports through the connector. Dwell never edits,
   moves or deletes anything in Box (approved, Gate 4).
-- The Sprites connector gateway owns: credential storage for Box and Gemini.
+- The Sprites connector gateway owns: credential storage for Box and Groq.
   No credential enters the Sprite or the frontend source (approved, Gate 8).
-- Gemini owns: conversation answer wording and plain-language fix summaries
-  only. Gemini never produces measurements or verdicts (approved, Gate 8).
+- Groq owns: conversation answer wording and plain-language fix summaries
+  only. Groq never produces measurements or verdicts (approved, Gate 8).
 - Outside scope: film editing, rendering, publishing, sending messages,
   payments, user accounts for report readers, native apps, 3D (approved,
   Gate 1, Gate 2, Gate 4, Gate 5).
 - External assumptions, marked: Box connector can list, download and upload
-  in the watched folder, and Gemini connector exists for conversation calls.
+  in the watched folder, and Groq connector exists for conversation calls.
   Both were checked against official material on 2026-12-28 and neither
   account exists yet (approved plan, Gate 8; live behaviour unverified until
   implementation).
@@ -205,9 +205,9 @@ Main task flow (approved, Gate 4):
   Gate 4).
 - No destructive actions exist, so no destructive confirmation (approved,
   Gate 4). Re-check confirmation is the only confirmation (approved, Gate 4).
-- Provider failure: Box failure pauses analysis with state kept; Gemini
+- Provider failure: Box failure pauses analysis with state kept; Groq
   failure disables conversation only; measurements and verdicts never depend
-  on Gemini (approved, Gate 4 and Gate 8).
+  on Groq (approved, Gate 4 and Gate 8).
 
 ### Gesture and input ownership
 
@@ -259,8 +259,8 @@ Main task flow (approved, Gate 4):
 | Analysing | Box connector fails | Provider error | Connector failure | Paused, state kept, retry offered (approved, Gate 4) | Retry resumes, duplicate protection holds |
 | Verdict ready | Card confidence low | OCR below threshold, threshold value proposed in spec | Uncertain card within verdict | Uncertain word and icon, frame shown, never fail (approved, Gate 1) | Owner judges from frame |
 | Verdict ready | Re-check requested | Owner confirms once | Analysing, new check | New stage display, old report dated | Cancel before confirm keeps verdict |
-| Verdict ready | Conversation asked | Gemini available | Conversation pending, then answered | Answer cites measured values | Unavailable state with retry, measurements stay |
-| Conversation unavailable | Retry succeeds | Gemini responds | Answered | Answer appears, focus not stolen (proposed) | Retry again |
+| Verdict ready | Conversation asked | Groq available | Conversation pending, then answered | Answer cites measured values | Unavailable state with retry, measurements stay |
+| Conversation unavailable | Retry succeeds | Groq responds | Answered | Answer appears, focus not stolen (proposed) | Retry again |
 | Setup incomplete | Step completed | Valid step input | Setup incomplete, next step | Progress and remaining effort | Back without losing completed steps |
 | Setup incomplete | Final step completed | Box folder linked | Setup complete, waiting for film | Intake ready state | Completed setup never reopens on back (approved, Gate 4) |
 | History empty | First check completes | None | History populated | Check appears with verdict summary | None |
@@ -281,7 +281,7 @@ are proposed. Business rules inside them are approved (Gate 1).
 | Finding | findingId string, cardId, kind enum (dwell, crop, contrast, uncertain), verdict enum (pass, caution, fail, uncertain), measuredValue, requiredValue, fixText string, cropSurvival per crop | Measurement logic (proposed fields) | Caution within 20 percent below required, fail beyond (approved, Gate 1) | Derived from client film | Kept with check history |
 | Frame evidence | findingId, timestampSeconds, image reference | FFmpeg extraction (proposed) | Real frame only, never generated (approved, Gate 7) | Client film frame | Kept with check history, deleted with the check (approved, Gate 9) |
 | History entry | checkId, film name, finishedAt, verdict summary counts, sample boolean | SQLite (proposed) | Counts derive from findings, never stored separately (proposed) | Client film names | Kept with check history; deleting the check deletes its frame evidence and conversation (approved, Gate 9); delete control mechanics build-time detail (proposed) |
-| Conversation message | messageId, checkId, findingId, role enum (owner, share reader, agent), text, citedValues, createdAt | Owner, share reader and Gemini connector (proposed fields) | Agent answers cite measured values, never change verdict (approved, Gate 4) | May quote client text | Kept with the check, deleted with it (approved, Gate 9) |
+| Conversation message | messageId, checkId, findingId, role enum (owner, share reader, agent), text, citedValues, createdAt | Owner, share reader and Groq connector (proposed fields) | Agent answers cite measured values, never change verdict (approved, Gate 4) | May quote client text | Kept with the check, deleted with it (approved, Gate 9) |
 | Setup state | step enum, boxFolderId, completedAt | Owner and Box connector (proposed) | Folder must be readable before complete (proposed) | Folder identifier | Persisted (approved, Gate 4) |
 
 - Contrast measurement is in the approved capability list from Gate 3
@@ -323,7 +323,7 @@ in section 1 (approved placement, Paul's brief).
 |---|---|---|---|---|---|
 | Fly.io Sprite | Host agent and serve all web surfaces | Film processing, history, reports, pages | Paul's Fly account, no card, $1 credit window (approved, Gate 8) | Sleep wakes on request; credit exhaustion stops new resources, stated honestly in setup (proposed wording) | Fly Sprites, checked 2026-12-28 |
 | Sprites Box connector | Watch intake folder, download film, upload report and summary | Film file in, report files out, folder listing | Credential held by connector gateway, never on Sprite (approved, Gate 8) | Pause with state kept, retry, duplicate protection (approved, Gate 4) | Box Free Developer, 10 GB, 10,000 API calls a month, $0 (approved, Gate 8) |
-| Sprites Gemini connector | Conversation answers and fix summaries only | Finding measurements and owner question out, answer text in | Key held by connector gateway, never on Sprite (approved, Gate 8) | Conversation unavailable state, bench unaffected (approved, Gate 4) | Gemini free tier, $0 within limits (approved, Gate 8) |
+| Groq connector (api.groq.com) | Conversation answers and fix summaries only | Finding measurements and owner question out, answer text in | Key held by connector gateway, never on Sprite (approved, Gate 8) | Conversation unavailable state, bench unaffected (approved, Gate 4) | Groq free tier, $0 within limits (approved, Gate 8) |
 | GitHub | Public code link for submission | Source code and docs | Paul's account, commits as Paul (approved, Gate 8) | Submission blocked until repo public, no runtime effect | dr4ken-soul/Dwell on main, after Paul's explicit implementation authorisation (approved, Gate 8 and Gate 9) |
 
 - User data collected: films dropped by the owner, extracted text and
@@ -349,12 +349,12 @@ in section 1 (approved placement, Paul's brief).
 - Owner surface protection: history, setup and re-check are protected by a
   private owner link with a secret token only Paul holds (approved, Gate 9).
 - Secrets handling: no secret in frontend source, repository or Sprite
-  filesystem. Box and Gemini credentials live in the Sprites connector
+  filesystem. Box and Groq credentials live in the Sprites connector
   gateway. Keys entered through secure routes, never in chat (approved,
   Gate 8).
 - Analytics, tracking, payments, reader accounts: none (approved, Gate 1 and
   Gate 4 boundaries).
-- Security and privacy sources reviewed: Fly, Box and Gemini official
+- Security and privacy sources reviewed: Fly, Box and Groq official
   material checked 2026-12-28 for plan limits and connector credential
   handling (approved plan, Gate 8). Live account behaviour unverified until
   implementation.
@@ -374,7 +374,7 @@ dwell/
 │   └── store.py         SQLite checks, findings, history, setup
 ├── server/
 │   ├── app.py           HTTP server, routes, share links
-│   ├── conversation.py  Gemini connector calls, cited answers
+│   ├── conversation.py  Groq connector calls, cited answers
 │   └── pages.py         landing, bench, history, setup rendering
 ├── web/
 │   ├── css/             tokens and component styles, custom properties
@@ -480,7 +480,7 @@ documentation at implementation time (proposed process).
 | Tesseract | CLI | OCR burned-in text with boxes and confidence | Measurement needs real pixel text | 5.3.4, Apache-2.0 (approved, Gate 8) | Sprite system package, after authorisation | No auth, $0, tested locally 2026-12-28 |
 | Fly.io Sprite | Service | Host agent, serve web surfaces | Product must run on a Sprite by hackathon rule | Fly terms, $1 no-card credit, 7 days (approved, Gate 8) | Account created only on Paul's explicit go | No card, light sleeping use |
 | Box connector | Service | Intake watch, film download, report write-back | Hackathon requires a connector, Box is the chosen surface | Box Free Developer, 10 GB, 10,000 calls a month (approved, Gate 8) | Account and connector only on Paul's explicit go | Credential in connector gateway, $0 within limits |
-| Gemini connector | Service | Conversation answers, fix summaries | Wording help only, never measurement | Free tier model (approved, Gate 8) | Key through secure route only on Paul's explicit go | Key in connector gateway, $0 within limits |
+| Groq connector | Service | Conversation answers, fix summaries | Wording help only, never measurement | Free tier model (approved, Gate 8) | Key through secure route only on Paul's explicit go | Key in connector gateway, $0 within limits |
 | Space Grotesk, Inter, JetBrains Mono | Assets | Display, body, numeral type roles | System fonts would lose instrument character | Open licence, self-hosted (approved, Gate 6) | Font files in repo, after authorisation | No auth, $0 |
 | GitHub | Service | Public code link for submission | Submission requires code link | Paul's account (approved, Gate 8) | Repo created only after Paul's explicit implementation authorisation | Commits as Paul, $0 |
 
@@ -534,10 +534,10 @@ he has held for now (approved, Paul's brief and Gate 9). Deadline for every step
 |---|---|---|---|---|
 | 1 | Coded visual build from FRONTEND_SPEC.md: landing, bench, history, setup, share, states, screenshot-checked at 320, 360, tablet and desktop, both themes, keyboard and reduced motion | Paul's explicit implementation authorisation | Coded surfaces matching spec tokens, copy, spacing and states | Vanilla web, existing browser |
 | 2 | Reference and texture research recorded with licences | Paul's explicit implementation authorisation | Reference record, texture asset with licence | Discovery sources, licensed texture library |
-| 3 | Accounts on Paul's explicit go each: Fly no card, Box Free Developer, Gemini free tier; connectors configured, keys in gateway | Paul's go per account | Sprite exists, Box folder linked, conversation key held off Sprite | Fly, Box, Gemini |
+| 3 | Accounts on Paul's explicit go each: Fly no card, Box Free Developer, Groq free tier; connectors configured, keys in gateway | Paul's go per account | Sprite exists, Box folder linked, conversation key held off Sprite | Fly, Box, Groq |
 | 4 | Repository created public, dr4ken-soul/Dwell on main, commits as Paul | Paul's explicit implementation authorisation | Code link exists for submission | GitHub |
 | 5 | Agent core: intake, FFmpeg frames, Tesseract OCR, dwell and crop verdicts, SQLite history, Box write-back | Steps 3 and 4 | Dropped film produces a real verdict and Box report | Python, FFmpeg, Tesseract, Box connector |
-| 6 | Bench and share bench: reel, findings rail, crop tabs, conversation, sheet | Steps 1 and 5 | Report readable and scrubbable, share link works | Vanilla web, Gemini connector |
+| 6 | Bench and share bench: reel, findings rail, crop tabs, conversation, sheet | Steps 1 and 5 | Report readable and scrubbable, share link works | Vanilla web, Groq connector |
 | 7 | History and setup screens with owner token protection, share revocation, check deletion | Step 6 | Past checks reopen, guided connection works, owner-only routes guarded | Vanilla web |
 | 8 | Landing: hero scrub, feature sequence, layered story, device showcase, contained artwork footer | Steps 1, 2 and 6 for real captures | Judges see product story with real evidence | Sample film, texture, captures |
 | 9 | Sample demo film with planted faults, labelled sample, end-to-end run | Step 5 | Demo catches every planted fault live | Sample film |
@@ -646,16 +646,16 @@ placement note in section 1 (approved placement, Paul's brief).
      large text and status words, status never colour alone.
   5. Repository and account creation (approved plan, Gate 8). What: public
      repo dr4ken-soul/Dwell on main, Fly Free account with $1 no-card
-     credit, Box Free Developer, Gemini free-tier key. Where used: repo is
+     credit, Box Free Developer, Groq free-tier key. Where used: repo is
      the submission code link, Fly hosts the Sprite, Box is intake and
-     archive, Gemini is conversation wording only, sequence steps 3 and 4.
+     archive, Groq is conversation wording only, sequence steps 3 and 4.
      How done: only after Paul's explicit authorisation and explicit go per
      account, no card, keys through secure routes into the connector
      gateway, Fly signup timed to the 7-day credit window and deadline.
      Acceptance: repo public with commits as Paul, Sprite live, Box watched,
      conversation answering, no card on any account.
 - Research sources and dates: Fly Hack-mas, Fly pricing, Free plan and
-  connector docs, Box pricing, Gemini model and free-tier material, all
+  connector docs, Box pricing, Groq model and free-tier material, all
   checked 2026-12-28 (approved plan, Gate 8). Reference and texture research
   still to run under Gate 7 approval, recorded with source, learn and
   not-copy notes.

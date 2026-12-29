@@ -32,7 +32,7 @@ W, H, FPS = 1920, 1080, 30
 FONT_BOLD = "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"
 FONT_REG = "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"
 
-# (start, end, text, mode) — mode: normal | lowcontrast | leftedge
+# (start, end, text, mode) - mode: normal | lowcontrast | leftedge
 CARDS = [
     (0.0, 2.0, "DWELL SAMPLE FILM", "normal"),
     (2.0, 3.2, "Your film is ready", "fail_fast"),

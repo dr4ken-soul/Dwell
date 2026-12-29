@@ -1,4 +1,4 @@
-# Dwell — never commit secrets or generated media
+# Dwell - never commit secrets or generated media
 .env
 .env.local
 .env.*.local

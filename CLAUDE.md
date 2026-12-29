@@ -65,7 +65,7 @@ real options with honest gaps named, never a shortlist dressed as the menu.
 
 ## Privacy and secrets
 
-- Box and Gemini credentials live in the Sprites connector gateway, off the
+- Box and Groq credentials live in the Sprites connector gateway, off the
   Sprite. Keys are entered through secure routes only. Never ask for a key,
   password or code in chat. Never put a secret in the repository, in frontend
   source, in a document or in a log.
@@ -163,7 +163,7 @@ what, where, how and acceptance detail is in BUILD_GUIDE.md section 1.7.
   Ratios are recorded as evidence. A failing pair is fixed in the token or
   surface, never explained away.
 - Repo and account creation: public repo dr4ken-soul/Dwell on main, commits
-  as Paul; Fly, Box and Gemini free accounts each on Paul's explicit go, no
+  as Paul; Fly, Box and Groq free accounts each on Paul's explicit go, no
   card, no spend, keys through secure routes into the connector gateway.
   The Fly $1 credit window starts at signup, so timing protects the
   deadline. Nothing is created early to get ahead.
@@ -176,7 +176,7 @@ what, where, how and acceptance detail is in BUILD_GUIDE.md section 1.7.
 - Tesseract 5.3.4 for OCR of burned-in text with bounding boxes and confidence.
 - Box connector for intake watching, film download and report write-back.
   Credential held by the connector gateway, never on the Sprite.
-- Gemini connector for conversation answers and plain-language fix summaries
+- Groq connector for conversation answers and plain-language fix summaries
   only. Conversation cites measured values and never changes a verdict.
 - Build and visual QA: build every surface from FRONTEND_SPEC.md and
   APP_BLUEPRINT.md, screenshot each route and reachable state at 320, 360,

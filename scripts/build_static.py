@@ -68,7 +68,7 @@ def main() -> None:
         "note": "Labelled sample review. Box is not connected in this environment; "
                 "set BOX_CLIENT_ID, BOX_CLIENT_SECRET, BOX_REFRESH_TOKEN and "
                 "BOX_WATCHED_FOLDER_ID to finish live setup.",
-        "connectors": {"box": False, "gemini": False},
+        "connectors": {"box": False, "groq": False},
     }
     (DATA / "setup.json").write_text(json.dumps(setup, indent=2))
 

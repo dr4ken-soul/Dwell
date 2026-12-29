@@ -46,7 +46,7 @@ explicitly permitted steps above.
 
 For Dwell, the permitted remaining steps are named in advance so they are
 never used as an excuse for unfinished work: entering credentials through
-secure cards when Fly, Box or Gemini accounts need them; final live testing
+secure cards when Fly, Box or Groq accounts need them; final live testing
 with Paul; and Paul approving the exact public demo post wording before
 anything posts in his name. Everything else, including live Box intake, live
 Sprite deployment, live share links and live conversation, must be built,
@@ -160,7 +160,7 @@ Exit check: screenshots exist for every route and reachable state at all
 four widths in both themes, each checked against the spec, and any
 difference is either fixed in the build or raised with Paul before review.
 
-### 1.5 Accounts: Fly, Box, Gemini
+### 1.5 Accounts: Fly, Box, Groq
 
 Plan-approved only. Each account needs Paul's explicit go at implementation
 time. No card anywhere. No spend. Keys are entered through secure routes,
@@ -175,9 +175,9 @@ never in chat, never in source files, never on the Sprite filesystem.
 - Box: Free Developer plan, 10 GB storage, 10,000 API calls a month, $0
   within limits. The watched intake folder and report archive live here. The
   Sprites Box connector holds the credential off the Sprite.
-- Gemini: free tier through the Sprites Gemini connector, key held off the
+- Groq: free tier through the Groq connector (api.groq.com), key held off the
   Sprite, used for conversation answers and plain-language fix summaries
-  only. Gemini never produces measurements or verdicts.
+  only. Groq never produces measurements or verdicts.
 
 Account verification may ask Paul for steps only he can complete. Those steps
 are permitted remaining steps under section 0. Everything around them,
@@ -185,7 +185,7 @@ connector configuration, folder setup, key placement through secure routes
 and live verification, is agent work.
 
 Exit check: Sprite exists and wakes on request, Box folder is linked through
-the connector with a test file listed, downloaded and written back, Gemini
+the connector with a test file listed, downloaded and written back, Groq
 connector answers a test prompt, and no credential exists in the repo, chat
 or Sprite filesystem.
 
@@ -251,14 +251,14 @@ the word deferred.
 5. Repo and account creation. What: the public code home and the three free
    service accounts the product runs on. Where used: repo dr4ken-soul/Dwell
    on main is the Hack-mas code link; the Fly Sprite hosts the agent and web
-   bench; Box is intake and archive through its connector; Gemini powers
+   bench; Box is intake and archive through its connector; Groq powers
    conversation only through its connector. How: per sections 1.5 and 1.6,
    each account on Paul's explicit go, no card, no spend, keys through
    secure routes into the connector gateway, Fly signup timed so the $1
    seven-day credit window covers build, judging and submission.
    Acceptance: repo public with documents and Paul-authored commits, Sprite
    waking and serving, Box connector listing, downloading and writing back a
-   test file, Gemini connector answering, no credential in repo, chat or
+   test file, Groq connector answering, no credential in repo, chat or
    Sprite filesystem.
 
 ## 2. Build sequence
@@ -289,12 +289,12 @@ fallback recorded with its reason.
 
 ### Step 3: Accounts and connectors
 
-On Paul's explicit go per account, create Fly, Box and Gemini free access as
-specified in section 1.5, configure the Sprites Box and Gemini connectors,
+On Paul's explicit go per account, create Fly, Box and Groq free access as
+specified in section 1.5, configure the Sprites Box and Groq connectors,
 and prove each one live with a harmless test.
 
 Exit check: Sprite wakes and serves a placeholder page, Box connector lists,
-downloads and writes back a test file, Gemini connector answers, credit
+downloads and writes back a test file, Groq connector answers, credit
 balance and expiry noted, no card added anywhere.
 
 ### Step 4: Agent core, measurement and verdict logic
@@ -477,7 +477,7 @@ inspection of code alone where a live behaviour is named.
 | Low OCR confidence shows uncertain with frame, never fail | Uncertain test film or card, bench state capture |
 | Crop tabs 16:9, 9:16, 1:1, 4:5 update overlay and verdict together | Bench run per crop, keyboard operation recorded |
 | Conversation answers cite measured values, failure leaves measurements visible with retry | Live conversation run, forced unavailable run |
-| Measurements never come from a model | Code path review, Gemini limited to wording |
+| Measurements never come from a model | Code path review, Groq limited to wording |
 
 ### 3.2 Interaction and state
 
@@ -601,12 +601,12 @@ quietly dropped feature.
   film or a real film shows weak OCR, disclose which cards, the confidence
   values and the mitigation. Never tune the demo to hide a systematic limit,
   and never present a model guess as a measurement.
-- Account verification: Fly, Box or Gemini signup may demand verification
+- Account verification: Fly, Box or Groq signup may demand verification
   steps, region checks or human confirmation that only Paul can complete, or
   may refuse a free route. Disclose the exact screen and requirement. Do not
   route around verification, borrow accounts or add payment methods to force
   progress.
-- Connector behaviour: Box and Gemini connector behaviour was checked against
+- Connector behaviour: Box and Groq connector behaviour was checked against
   official material on 2026-12-28 and is unverified live until implementation.
   If a connector cannot list, download, upload or answer as the blueprint
   assumes, disclose the gap and the smallest honest redesign before building

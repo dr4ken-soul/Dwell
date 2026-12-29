@@ -658,13 +658,13 @@ by this document.
 | Tesseract | Runtime tool | OCR of burned-in text with boxes and confidence | 5.3.4, Apache-2.0, $0, tested locally |
 | Fly.io Sprite | External service | Agent host, serves landing, bench and share links | Fly terms, $1 no-card credit window, light sleeping use |
 | Box connector | External service | Watch intake folder, write report and summary back | Free Developer, $0 within 10 GB and 10,000 calls a month, credential off Sprite |
-| Gemini connector | External service | Conversation answers and plain-language fix summaries only, never measurements | Free tier, $0 within limits, key off Sprite |
+| Groq connector | External service | Conversation answers and plain-language fix summaries only, never measurements | Free tier, $0 within limits, key off Sprite |
 | Space Grotesk, Inter, JetBrains Mono | Assets | Display, body, numerals | Open licence, self-hosted, $0 |
 
 No other runtime dependency, component registry, agent skill or MCP server is
 approved. Styling CSS custom properties, motion native CSS and WAAPI, no build
 step. Repository dr4ken-soul/Dwell public on main after Gate 9 authorisation,
-commits as Paul. Fly, Box and Gemini accounts are plan-approved only, each
+commits as Paul. Fly, Box and Groq accounts are plan-approved only, each
 needs Paul's explicit go at implementation, no card, keys through secure
 routes, never in chat or source files. Performance intent, proposed: landing
 poster first, frames lazy by scroll position, texture compressed and sized to
@@ -771,9 +771,9 @@ not claimed now.
 5. **Repository and account creation (approved plan, Gate 8).** What: the
    public repo dr4ken-soul/Dwell on main, a Fly.io account on the Free plan
    with the one-time $1 no-card credit, a Box Free Developer account, and a
-   Gemini free-tier key. Where used: repo holds code and these documents and
+   Groq free-tier key. Where used: repo holds code and these documents and
    is the submission code link; Fly hosts the Sprite; Box is intake and
-   archive; Gemini powers conversation wording only. How done: only after
+   archive; Groq powers conversation wording only. How done: only after
    Paul's explicit implementation authorisation, accounts only on his
    explicit go each, no card anywhere, keys entered through secure routes
    into the Sprites connector gateway, never in chat or source files;
@@ -784,10 +784,10 @@ not claimed now.
 - **Known risks:** OCR accuracy on stylised text, mitigated by uncertain state
   and controlled sample film. Hero scrub build cost, mitigated by poster and
   stepped fallback. Sprite credit window, mitigated by light sleeping design
-  and no card. Gemini free-tier limits, mitigated by conversation-only use.
+  and no card. Groq free-tier limits, mitigated by conversation-only use.
 - **Implementation order, proposed:** coded visual build of landing, bench,
   history, setup and share surfaces directly from this spec, agent core with
-  local test film, Box and Gemini connection, Sprite deployment, demo film
+  local test film, Box and Groq connection, Sprite deployment, demo film
   and submission assets. Order is proposed, scope is approved. Coded visual
   QA is a build step, not a deferred item: every coded surface is
   screenshot-checked against this spec at 320, 360, tablet and desktop

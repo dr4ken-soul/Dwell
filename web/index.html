@@ -2,80 +2,237 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Dwell bench</title>
   <link rel="stylesheet" href="/bench.css">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 </head>
 <body>
   <header class="page-header">
-    <h1><span class="wordmark">Dwell</span></h1>
+    <a href="/" class="wordmark">Dwell</a>
     <nav aria-label="global navigation">
       <ul>
         <li><a href="/">Home</a></li>
         <li><a href="/bench">Bench</a></li>
+        <li><a href="/history">History</a></li>
         <li><a href="/setup">Setup</a></li>
       </ul>
     </nav>
-    <button aria-label="new check" class="toolbar-btn" onclick="newCheck()">+ New check</button>
+    <button aria-label="open owner tools" class="toolbar-btn hidden" id="owner-btn">Owner</button>
   </header>
 
-  <main class="page-main">
-    <section id="home" class="home-screen">
-      <h2>Welcome to Dwell</h2>
-      <p>Your film dwell-time and contrast bench. Select <a href="/bench">Bench</a> to begin.</p>
-    </section>
+  <main class="page-main" id="pages">
 
-    <section id="bench" class="bench-screen" hidden>
-      <header class="bench-header">
-        <h2>Bench</h2>
-        <nav aria-label="bench navigation">
+    <!-- ========== LANDING ========== -->
+    <section id="home" class="screen active landing" aria-label="landing page">
+      <div class="landing-hero">
+        <p class="eyebrow">Dwell. Reading time, measured.</p>
+        <h1>Prove every word in your film can be read, before your client sees it.</h1>
+        <p class="support">Drop a rendered launch film into Box. Dwell reads it frame by frame and reports every text card that flashes past too fast, sits under platform interface, or dies in the crop.</p>
+        <div class="landing-stage">
+          <div class="hero-frame">
+            <div class="frame-backing">
+              <img id="hero-img" src="" alt="sample film frame placeholder" class="hero-img">
+              <div class="frame-glow"></div>
+            </div>
+            <div class="hero-readouts">
+              <p class="hero-readout" id="hero-readout"></p>
+              <p class="hero-readout-small" id="hero-readout-small"></p>
+            </div>
+            <div class="hero-scrub">
+              <input type="range" min="0" max="25" value="0" step="1" aria-label="scrub sample frames" id="hero-scrub">
+              <div class="scrub-hint">scrub to read each card</div>
+              <div class="scrub-btns">
+                <button class="scrub-btn" id="hero-prev" aria-label="previous frame">&#9664;</button>
+                <button class="scrub-btn" id="hero-next" aria-label="next frame">&#9654;</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <a href="/bench" class="btn-primary">See the sample report</a>
+      </div>
+
+      <section class="layered-story" id="how-it-works">
+        <h2>Three steps. No setup inside your timeline.</h2>
+        <div class="layers">
+          <article class="layer" data-layer="1">
+            <h3>Drop the export in Box.</h3>
+            <p>Your rendered film goes in the watched folder. Nothing to install in your editing project.</p>
+          </article>
+          <article class="layer" data-layer="2">
+            <h3>Dwell measures every frame.</h3>
+            <p>Burned-in text is read from the pixels, timed card by card, and checked against 9:16, 1:1 and 4:5 crops.</p>
+          </article>
+          <article class="layer" data-layer="3">
+            <h3>You get verdicts with fixes.</h3>
+            <p>Failing cards first, each with its frame, measured dwell, required dwell, and the exact change to make.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="layered-story" id="what-it-checks">
+        <h2>One frame. Four checks.</h2>
+        <div class="feature-grid">
+          <div class="feature">
+            <h3>Reading time</h3>
+            <p>Each card needs 0.4 seconds plus 0.35 seconds per word. Shorter than that is flagged, with the shortfall in seconds.</p>
+          </div>
+          <div class="feature">
+            <h3>Crop survival</h3>
+            <p>Text is tested in 9:16, 1:1 and 4:5, including the zones platform interface covers.</p>
+          </div>
+          <div class="feature">
+            <h3>Contrast</h3>
+            <p>Text is measured against the pixels behind it, across the whole hold, not just the first frame.</p>
+          </div>
+          <div class="feature">
+            <h3>Uncertain handling</h3>
+            <p>If Dwell cannot read a card with confidence, it says so and shows the frame. It never invents a verdict.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="layered-story" id="sample-verdict">
+        <h2>A sample report, faults planted on purpose.</h2>
+        <div class="verdict-story">
+          <div class="verdict-card">
+            <h3>Card at 00:07 shows for 0.5s. It needs 1.6s.</h3>
+            <p>Hold it 1.1s longer, or cut four words. Fail.</p>
+          </div>
+          <div class="verdict-card">
+            <h3>Card at 00:12 is close.</h3>
+            <p>It shows for 1.3s and needs 1.6s. Caution.</p>
+          </div>
+          <div class="verdict-card">
+            <h3>Every card passes.</h3>
+            <p>Every card in this film meets its reading time. Pass.</p>
+          </div>
+        </div>
+        <p class="closing-line">This film was built to fail. Yours does not have to.</p>
+      </section>
+
+      <footer class="landing-footer">
+        <p class="footer-line">Every word, given its time.</p>
+        <a href="/bench" class="btn-primary">See the sample report</a>
+        <nav class="footer-nav">
           <ul>
-            <li><a href="#" onclick="refreshBench()">Refresh</a></li>
-            <li><a href="#" onclick="newCheck()">+ New check</a></li>
+            <li><a href="#how-it-works">How it works</a></li>
+            <li><a href="#what-it-checks">What it checks</a></li>
+            <li><a href="/history">History</a></li>
+            <li><a href="/setup">Setup</a></li>
           </ul>
         </nav>
+        <p class="footer-legal">Dwell. 2026. Labelled sample report.</p>
+      </footer>
+    </section>
+
+    <!-- ========== BENCH ========== -->
+    <section id="bench" class="screen bench-screen" hidden aria-label="bench report">
+      <header class="bench-header">
+        <div class="bench-title">
+          <h2 id="bench-film-name">Bench</h2>
+          <p class="bench-summary" id="bench-summary"></p>
+        </div>
+        <div class="bench-actions">
+          <button class="btn-secondary" id="btn-share" disabled>Share link</button>
+          <button class="btn-secondary" id="btn-recheck" disabled>Re-check</button>
+          <button class="btn-secondary hidden" id="btn-revoke">Revoke share</button>
+        </div>
       </header>
 
       <div class="bench-layout">
-        <!-- Filmm strip / hero -->
-        <div class="hero-viewport">
-          <video id="hero-video" playsinline muted preload="metadata"></video>
-          <div class="hero-overlay">
-            <div class="finding-rail-hero">
-              <div id="hero-status" class="status-chip"></div>
+        <div class="bench-main">
+          <div class="hero-viewport">
+            <img id="bench-frame" src="" alt="selected finding frame" class="bench-img">
+            <div class="crop-overlay" id="crop-overlay"></div>
+            <div class="bench-readouts">
+              <p class="bench-readout" id="bench-readout"></p>
+              <p class="bench-readout-small" id="bench-readout-small"></p>
             </div>
           </div>
-          <div class="hero-scrubber">
-            <input type="range" min="0" max="100" value="0" step="1" aria-label="film scrub">
+          <div class="crop-tabs" role="tablist" aria-label="crop ratios">
+            <button role="tab" aria-selected="true" data-ratio="16:9">16:9</button>
+            <button role="tab" data-ratio="9:16">9:16</button>
+            <button role="tab" data-ratio="1:1">1:1</button>
+            <button role="tab" data-ratio="4:5">4:5</button>
+          </div>
+          <div class="reel-region" role="region" aria-label="reel strip">
+            <div class="reel-track" id="reel-track"></div>
+            <div class="reel-btns">
+              <button class="reel-btn" id="reel-prev" aria-label="previous frame">&#9664;</button>
+              <button class="reel-btn" id="reel-next" aria-label="next frame">&#9654;</button>
+            </div>
           </div>
         </div>
 
-        <!-- Findings rail -->
-        <aside class="findings-rail">
+        <aside class="findings-rail" id="bench-findings-rail">
           <header class="rail-header">
             <h3>Findings</h3>
             <span class="rail-badge" id="rail-badge">0</span>
           </header>
           <ul id="findings-list" class="findings-list">
-            <li class="empty" id="no-findings">No findings yet.</li>
+            <li class="empty">No findings yet.</li>
           </ul>
         </aside>
       </div>
+
+      <section class="conversation-panel" id="conversation-panel">
+        <header class="panel-header">
+          <h3>Ask about this finding</h3>
+          <span class="panel-status" id="conversation-status"></span>
+        </header>
+        <div class="conversation-messages" id="conversation-messages"></div>
+        <form class="conversation-form" id="conversation-form">
+          <input type="text" placeholder="Ask why this card failed." aria-label="question" id="conversation-input">
+          <button type="submit" id="conversation-send" disabled>Ask</button>
+        </form>
+      </section>
     </section>
 
-    <section id="report" class="report-screen" hidden>
-      <header class="report-header">
-        <h2>Report</h2>
-        <nav aria-label="report navigation">
-          <ul>
-            <li><a href="#" onclick="goBack()">← Back to bench</a></li>
-          </ul>
-        </nav>
+    <!-- ========== HISTORY ========== -->
+    <section id="history" class="screen history-screen" hidden aria-label="history">
+      <header class="page-header">
+        <h2>Checks</h2>
+        <button class="btn-secondary" id="btn-history-back">Back</button>
       </header>
-      <article id="report-content" class="report-content"></article>
+      <div class="history-toolbar">
+        <label>Filter</label>
+        <select id="history-filter">
+          <option value="all">All verdicts</option>
+          <option value="fail">Fail</option>
+          <option value="caution">Caution</option>
+          <option value="pass">Pass</option>
+        </select>
+      </div>
+      <div id="history-list">
+        <p class="empty">No checks yet. Drop a film in your Box folder and the first report will land here.</p>
+      </div>
     </section>
-  </main>
 
-  <script src="/bench.js"></script>
+    <!-- ========== SETUP ========== -->
+    <section id="setup" class="screen setup-screen" hidden aria-label="setup">
+      <header class="page-header">
+        <h2>Connect Box</h2>
+        <button class="btn-secondary hidden" id="btn-setup-back">Back</button>
+      </header>
+      <div class="setup-progress" id="setup-progress">
+        <div class="step done" id="step-1">Connect Box.</div>
+        <div class="step current" id="step-2">Choose the watched folder.</div>
+        <div class="step todo" id="step-3">Drop a test film.</div>
+        <div class="step todo" id="step-4">Your first report.</div>
+      </div>
+      <div class="setup-form" id="setup-form">
+        <p class="setup-copy">Connect Box so new films in your watched folder are measured automatically and reports write back.</p>
+        <div class="setup-actions">
+          <button class="btn-primary hidden" id="btn-setup-connect">Connect Box</button>
+          <button class="btn-secondary hidden" id="btn-setup-drop">Drop test film</button>
+          <button class="btn-secondary hidden" id="btn-setup-first">Your first report</button>
+        </div>
+        <p id="setup-note"></p>
+        <div class="connectors" id="setup-connectors"></div>
+      </div>
+    </section>
+
+    <script src="/bench.js"></script>
 </body>
 </html>

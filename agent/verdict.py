@@ -1,4 +1,4 @@
-"""Verdict rules: pass, caution, fail, uncertain — from approved thresholds.
+"""Verdict rules: pass, caution, fail, uncertain - from approved thresholds.
 
 Applied to measured cards only. Never a model verdict.
 """

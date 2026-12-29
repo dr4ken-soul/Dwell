@@ -1,4 +1,4 @@
-"""Dwell measurement pipeline — deterministic, no model.
+"""Dwell measurement pipeline - deterministic, no model.
 
 FFmpeg frame extraction, Tesseract OCR with bounding boxes and confidence,
 dwell/crop/contrast measurement logic. Everything here is pure logic over
@@ -151,7 +151,7 @@ def ocr_frame(png_path: Path) -> list[dict]:
             continue
         if not re.search(r"[A-Za-z0-9]", text):
             continue
-        # ignore tiny marks (sample watermark, grain) — real cards are large
+        # ignore tiny marks (sample watermark, grain) - real cards are large
         if int(cols[9]) < 26:
             continue
         words.append({

@@ -1,4 +1,4 @@
-"""SQLite check history store — Dwell agent's persistence layer.
+"""SQLite check history store - Dwell agent's persistence layer.
 
 Tables: checks, cards, findings, frame evidence, history entries,
 conversation messages, setup state. One active check per film version.
