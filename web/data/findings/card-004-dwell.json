@@ -1,0 +1,37 @@
+{
+  "finding_id": "card-004-dwell",
+  "card_id": "card-004",
+  "kind": "dwell",
+  "verdict": "pass",
+  "measured_value": "2.0s",
+  "required_value": "1.1s",
+  "fix_text": "No change needed.",
+  "crop_survival": {
+    "9:16": false,
+    "1:1": false,
+    "4:5": false
+  },
+  "frame": "/sample/frames/cards/card-004.jpg",
+  "card": {
+    "card_id": "card-004",
+    "text": "Shipping Thursday",
+    "word_count": 2,
+    "first_seen_seconds": 4.7,
+    "last_seen_seconds": 6.6,
+    "dwell_seconds": 2.0,
+    "required_seconds": 1.1,
+    "bounding_box": [
+      43,
+      511,
+      873,
+      597
+    ],
+    "ocr_confidence": 96.0,
+    "crop_survival": {
+      "9:16": false,
+      "1:1": false,
+      "4:5": false
+    },
+    "contrast_min": 15.3
+  }
+}

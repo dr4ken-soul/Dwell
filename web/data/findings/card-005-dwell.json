@@ -1,0 +1,37 @@
+{
+  "finding_id": "card-005-dwell",
+  "card_id": "card-005",
+  "kind": "dwell",
+  "verdict": "pass",
+  "measured_value": "2.4s",
+  "required_value": "2.1s",
+  "fix_text": "No change needed.",
+  "crop_survival": {
+    "9:16": true,
+    "1:1": true,
+    "4:5": true
+  },
+  "frame": "/sample/frames/cards/card-005.jpg",
+  "card": {
+    "card_id": "card-005",
+    "text": "Read me if you can",
+    "word_count": 5,
+    "first_seen_seconds": 6.7,
+    "last_seen_seconds": 9.0,
+    "dwell_seconds": 2.4,
+    "required_seconds": 2.15,
+    "bounding_box": [
+      735,
+      525,
+      1185,
+      571
+    ],
+    "ocr_confidence": 96.1,
+    "crop_survival": {
+      "9:16": true,
+      "1:1": true,
+      "4:5": true
+    },
+    "contrast_min": 2.5
+  }
+}

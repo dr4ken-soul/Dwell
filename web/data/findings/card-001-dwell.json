@@ -1,0 +1,37 @@
+{
+  "finding_id": "card-001-dwell",
+  "card_id": "card-001",
+  "kind": "dwell",
+  "verdict": "pass",
+  "measured_value": "2.0s",
+  "required_value": "1.4s",
+  "fix_text": "No change needed.",
+  "crop_survival": {
+    "9:16": true,
+    "1:1": true,
+    "4:5": true
+  },
+  "frame": "/sample/frames/cards/card-001.jpg",
+  "card": {
+    "card_id": "card-001",
+    "text": "DWELL SAMPLE FILM",
+    "word_count": 3,
+    "first_seen_seconds": 0.0,
+    "last_seen_seconds": 1.9,
+    "dwell_seconds": 2.0,
+    "required_seconds": 1.45,
+    "bounding_box": [
+      741,
+      529,
+      1179,
+      558
+    ],
+    "ocr_confidence": 93.7,
+    "crop_survival": {
+      "9:16": true,
+      "1:1": true,
+      "4:5": true
+    },
+    "contrast_min": 15.11
+  }
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "check_id": "sample",
+    "film_name": "dwell-sample-film.mp4",
+    "finished_at": null,
+    "verdict_counts": {
+      "pass": 5,
+      "caution": 1,
+      "fail": 5,
+      "uncertain": 0
+    },
+    "sample": true
+  }
+]

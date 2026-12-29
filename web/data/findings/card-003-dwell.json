@@ -1,0 +1,37 @@
+{
+  "finding_id": "card-003-dwell",
+  "card_id": "card-003",
+  "kind": "dwell",
+  "verdict": "caution",
+  "measured_value": "1.5s",
+  "required_value": "1.8s",
+  "fix_text": "Close. It shows for 1.5s and needs 1.8s. Hold it 0.3s longer.",
+  "crop_survival": {
+    "9:16": true,
+    "1:1": true,
+    "4:5": true
+  },
+  "frame": "/sample/frames/cards/card-003.jpg",
+  "card": {
+    "card_id": "card-003",
+    "text": "Close to the edge",
+    "word_count": 4,
+    "first_seen_seconds": 3.2,
+    "last_seen_seconds": 4.6,
+    "dwell_seconds": 1.5,
+    "required_seconds": 1.8,
+    "bounding_box": [
+      737,
+      523,
+      1183,
+      573
+    ],
+    "ocr_confidence": 96.4,
+    "crop_survival": {
+      "9:16": true,
+      "1:1": true,
+      "4:5": true
+    },
+    "contrast_min": 15.58
+  }
+}

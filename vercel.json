@@ -1,0 +1,15 @@
+{
+  "version": 2,
+  "builds": [
+    { "src": "web/**", "use": "@vercel/static" }
+  ],
+  "routes": [
+    { "handle": "filesystem" },
+    { "src": "/bench", "dest": "/web/index.html" },
+    { "src": "/setup", "dest": "/web/index.html" },
+    { "src": "/history", "dest": "/web/index.html" },
+    { "src": "/report/(.*)", "dest": "/web/index.html" },
+    { "src": "/r/(.*)", "dest": "/web/index.html" },
+    { "src": "/(.*)", "dest": "/web/$1" }
+  ]
+}

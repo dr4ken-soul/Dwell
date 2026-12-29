@@ -1,0 +1,37 @@
+{
+  "finding_id": "card-004-crop-4x5",
+  "card_id": "card-004",
+  "kind": "crop",
+  "verdict": "fail",
+  "measured_value": "cut off in 4:5",
+  "required_value": "inside 4:5 safe area",
+  "fix_text": "Cut off in 4:5. This line sits outside the safe area including platform interface zones. Move it inside or shorten it.",
+  "crop_survival": {
+    "9:16": false,
+    "1:1": false,
+    "4:5": false
+  },
+  "frame": "/sample/frames/cards/card-004.jpg",
+  "card": {
+    "card_id": "card-004",
+    "text": "Shipping Thursday",
+    "word_count": 2,
+    "first_seen_seconds": 4.7,
+    "last_seen_seconds": 6.6,
+    "dwell_seconds": 2.0,
+    "required_seconds": 1.1,
+    "bounding_box": [
+      43,
+      511,
+      873,
+      597
+    ],
+    "ocr_confidence": 96.0,
+    "crop_survival": {
+      "9:16": false,
+      "1:1": false,
+      "4:5": false
+    },
+    "contrast_min": 15.3
+  }
+}

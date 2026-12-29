@@ -1,0 +1,37 @@
+{
+  "finding_id": "card-006-dwell",
+  "card_id": "card-006",
+  "kind": "dwell",
+  "verdict": "pass",
+  "measured_value": "2.5s",
+  "required_value": "2.1s",
+  "fix_text": "No change needed.",
+  "crop_survival": {
+    "9:16": true,
+    "1:1": true,
+    "4:5": true
+  },
+  "frame": "/sample/frames/cards/card-006.jpg",
+  "card": {
+    "card_id": "card-006",
+    "text": "Every word, given its time",
+    "word_count": 5,
+    "first_seen_seconds": 9.1,
+    "last_seen_seconds": 11.5,
+    "dwell_seconds": 2.5,
+    "required_seconds": 2.15,
+    "bounding_box": [
+      740,
+      529,
+      1181,
+      562
+    ],
+    "ocr_confidence": 96.5,
+    "crop_survival": {
+      "9:16": true,
+      "1:1": true,
+      "4:5": true
+    },
+    "contrast_min": 15.44
+  }
+}

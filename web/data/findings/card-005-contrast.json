@@ -1,0 +1,37 @@
+{
+  "finding_id": "card-005-contrast",
+  "card_id": "card-005",
+  "kind": "contrast",
+  "verdict": "fail",
+  "measured_value": "2.5:1",
+  "required_value": "3:1",
+  "fix_text": "Contrast measured 2.5:1 against the pixels behind it, across the whole hold. It needs at least 3:1. Brighten the text or darken what sits behind it.",
+  "crop_survival": {
+    "9:16": true,
+    "1:1": true,
+    "4:5": true
+  },
+  "frame": "/sample/frames/cards/card-005.jpg",
+  "card": {
+    "card_id": "card-005",
+    "text": "Read me if you can",
+    "word_count": 5,
+    "first_seen_seconds": 6.7,
+    "last_seen_seconds": 9.0,
+    "dwell_seconds": 2.4,
+    "required_seconds": 2.15,
+    "bounding_box": [
+      735,
+      525,
+      1185,
+      571
+    ],
+    "ocr_confidence": 96.1,
+    "crop_survival": {
+      "9:16": true,
+      "1:1": true,
+      "4:5": true
+    },
+    "contrast_min": 2.5
+  }
+}

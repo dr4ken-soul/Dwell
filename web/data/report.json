@@ -1,0 +1,466 @@
+{
+  "check_id": "sample",
+  "sample": true,
+  "film": {
+    "name": "dwell-sample-film.mp4",
+    "duration_seconds": 12.9,
+    "width": 1920,
+    "height": 1080,
+    "fps": 30.0
+  },
+  "summary": {
+    "counts": {
+      "pass": 5,
+      "caution": 1,
+      "fail": 5,
+      "uncertain": 0
+    },
+    "worst": "fail"
+  },
+  "cards": [
+    {
+      "card_id": "card-001",
+      "text": "DWELL SAMPLE FILM",
+      "word_count": 3,
+      "first_seen_seconds": 0.0,
+      "last_seen_seconds": 1.9,
+      "dwell_seconds": 2.0,
+      "required_seconds": 1.45,
+      "bounding_box": [
+        741,
+        529,
+        1179,
+        558
+      ],
+      "ocr_confidence": 93.7,
+      "crop_survival": {
+        "9:16": true,
+        "1:1": true,
+        "4:5": true
+      },
+      "contrast_min": 15.11
+    },
+    {
+      "card_id": "card-002",
+      "text": "Your film is ready",
+      "word_count": 4,
+      "first_seen_seconds": 2.0,
+      "last_seen_seconds": 3.1,
+      "dwell_seconds": 1.2,
+      "required_seconds": 1.8,
+      "bounding_box": [
+        736,
+        523,
+        1185,
+        573
+      ],
+      "ocr_confidence": 95.8,
+      "crop_survival": {
+        "9:16": true,
+        "1:1": true,
+        "4:5": true
+      },
+      "contrast_min": 15.44
+    },
+    {
+      "card_id": "card-003",
+      "text": "Close to the edge",
+      "word_count": 4,
+      "first_seen_seconds": 3.2,
+      "last_seen_seconds": 4.6,
+      "dwell_seconds": 1.5,
+      "required_seconds": 1.8,
+      "bounding_box": [
+        737,
+        523,
+        1183,
+        573
+      ],
+      "ocr_confidence": 96.4,
+      "crop_survival": {
+        "9:16": true,
+        "1:1": true,
+        "4:5": true
+      },
+      "contrast_min": 15.58
+    },
+    {
+      "card_id": "card-004",
+      "text": "Shipping Thursday",
+      "word_count": 2,
+      "first_seen_seconds": 4.7,
+      "last_seen_seconds": 6.6,
+      "dwell_seconds": 2.0,
+      "required_seconds": 1.1,
+      "bounding_box": [
+        43,
+        511,
+        873,
+        597
+      ],
+      "ocr_confidence": 96.0,
+      "crop_survival": {
+        "9:16": false,
+        "1:1": false,
+        "4:5": false
+      },
+      "contrast_min": 15.3
+    },
+    {
+      "card_id": "card-005",
+      "text": "Read me if you can",
+      "word_count": 5,
+      "first_seen_seconds": 6.7,
+      "last_seen_seconds": 9.0,
+      "dwell_seconds": 2.4,
+      "required_seconds": 2.15,
+      "bounding_box": [
+        735,
+        525,
+        1185,
+        571
+      ],
+      "ocr_confidence": 96.1,
+      "crop_survival": {
+        "9:16": true,
+        "1:1": true,
+        "4:5": true
+      },
+      "contrast_min": 2.5
+    },
+    {
+      "card_id": "card-006",
+      "text": "Every word, given its time",
+      "word_count": 5,
+      "first_seen_seconds": 9.1,
+      "last_seen_seconds": 11.5,
+      "dwell_seconds": 2.5,
+      "required_seconds": 2.15,
+      "bounding_box": [
+        740,
+        529,
+        1181,
+        562
+      ],
+      "ocr_confidence": 96.5,
+      "crop_survival": {
+        "9:16": true,
+        "1:1": true,
+        "4:5": true
+      },
+      "contrast_min": 15.44
+    },
+    {
+      "card_id": "card-007",
+      "text": "DWELL SAMPLE",
+      "word_count": 2,
+      "first_seen_seconds": 11.6,
+      "last_seen_seconds": 12.8,
+      "dwell_seconds": 1.3,
+      "required_seconds": 1.1,
+      "bounding_box": [
+        741,
+        523,
+        1181,
+        564
+      ],
+      "ocr_confidence": 94.4,
+      "crop_survival": {
+        "9:16": true,
+        "1:1": true,
+        "4:5": true
+      },
+      "contrast_min": 15.43
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "card-002-dwell",
+      "card_id": "card-002",
+      "kind": "dwell",
+      "verdict": "fail",
+      "measured_value": "1.2s",
+      "required_value": "1.8s",
+      "fix_text": "Hold it 0.6s longer, or cut 2 words. 4 word(s), required 1.8s.",
+      "crop_survival": {
+        "9:16": true,
+        "1:1": true,
+        "4:5": true
+      }
+    },
+    {
+      "finding_id": "card-004-crop-1x1",
+      "card_id": "card-004",
+      "kind": "crop",
+      "verdict": "fail",
+      "measured_value": "cut off in 1:1",
+      "required_value": "inside 1:1 safe area",
+      "fix_text": "Cut off in 1:1. This line sits outside the safe area including platform interface zones. Move it inside or shorten it.",
+      "crop_survival": {
+        "9:16": false,
+        "1:1": false,
+        "4:5": false
+      }
+    },
+    {
+      "finding_id": "card-004-crop-4x5",
+      "card_id": "card-004",
+      "kind": "crop",
+      "verdict": "fail",
+      "measured_value": "cut off in 4:5",
+      "required_value": "inside 4:5 safe area",
+      "fix_text": "Cut off in 4:5. This line sits outside the safe area including platform interface zones. Move it inside or shorten it.",
+      "crop_survival": {
+        "9:16": false,
+        "1:1": false,
+        "4:5": false
+      }
+    },
+    {
+      "finding_id": "card-004-crop-9x16",
+      "card_id": "card-004",
+      "kind": "crop",
+      "verdict": "fail",
+      "measured_value": "cut off in 9:16",
+      "required_value": "inside 9:16 safe area",
+      "fix_text": "Cut off in 9:16. This line sits outside the safe area including platform interface zones. Move it inside or shorten it.",
+      "crop_survival": {
+        "9:16": false,
+        "1:1": false,
+        "4:5": false
+      }
+    },
+    {
+      "finding_id": "card-005-contrast",
+      "card_id": "card-005",
+      "kind": "contrast",
+      "verdict": "fail",
+      "measured_value": "2.5:1",
+      "required_value": "3:1",
+      "fix_text": "Contrast measured 2.5:1 against the pixels behind it, across the whole hold. It needs at least 3:1. Brighten the text or darken what sits behind it.",
+      "crop_survival": {
+        "9:16": true,
+        "1:1": true,
+        "4:5": true
+      }
+    },
+    {
+      "finding_id": "card-003-dwell",
+      "card_id": "card-003",
+      "kind": "dwell",
+      "verdict": "caution",
+      "measured_value": "1.5s",
+      "required_value": "1.8s",
+      "fix_text": "Close. It shows for 1.5s and needs 1.8s. Hold it 0.3s longer.",
+      "crop_survival": {
+        "9:16": true,
+        "1:1": true,
+        "4:5": true
+      }
+    },
+    {
+      "finding_id": "card-001-dwell",
+      "card_id": "card-001",
+      "kind": "dwell",
+      "verdict": "pass",
+      "measured_value": "2.0s",
+      "required_value": "1.4s",
+      "fix_text": "No change needed.",
+      "crop_survival": {
+        "9:16": true,
+        "1:1": true,
+        "4:5": true
+      }
+    },
+    {
+      "finding_id": "card-004-dwell",
+      "card_id": "card-004",
+      "kind": "dwell",
+      "verdict": "pass",
+      "measured_value": "2.0s",
+      "required_value": "1.1s",
+      "fix_text": "No change needed.",
+      "crop_survival": {
+        "9:16": false,
+        "1:1": false,
+        "4:5": false
+      }
+    },
+    {
+      "finding_id": "card-005-dwell",
+      "card_id": "card-005",
+      "kind": "dwell",
+      "verdict": "pass",
+      "measured_value": "2.4s",
+      "required_value": "2.1s",
+      "fix_text": "No change needed.",
+      "crop_survival": {
+        "9:16": true,
+        "1:1": true,
+        "4:5": true
+      }
+    },
+    {
+      "finding_id": "card-006-dwell",
+      "card_id": "card-006",
+      "kind": "dwell",
+      "verdict": "pass",
+      "measured_value": "2.5s",
+      "required_value": "2.1s",
+      "fix_text": "No change needed.",
+      "crop_survival": {
+        "9:16": true,
+        "1:1": true,
+        "4:5": true
+      }
+    },
+    {
+      "finding_id": "card-007-dwell",
+      "card_id": "card-007",
+      "kind": "dwell",
+      "verdict": "pass",
+      "measured_value": "1.3s",
+      "required_value": "1.1s",
+      "fix_text": "No change needed.",
+      "crop_survival": {
+        "9:16": true,
+        "1:1": true,
+        "4:5": true
+      }
+    }
+  ],
+  "share_id": "sample",
+  "state": "verdict ready",
+  "hero_frames": [
+    {
+      "i": 0,
+      "t": 0.0,
+      "src": "/sample/frames/hero/h-00.jpg"
+    },
+    {
+      "i": 1,
+      "t": 0.5,
+      "src": "/sample/frames/hero/h-01.jpg"
+    },
+    {
+      "i": 2,
+      "t": 1.0,
+      "src": "/sample/frames/hero/h-02.jpg"
+    },
+    {
+      "i": 3,
+      "t": 1.5,
+      "src": "/sample/frames/hero/h-03.jpg"
+    },
+    {
+      "i": 4,
+      "t": 2.0,
+      "src": "/sample/frames/hero/h-04.jpg"
+    },
+    {
+      "i": 5,
+      "t": 2.5,
+      "src": "/sample/frames/hero/h-05.jpg"
+    },
+    {
+      "i": 6,
+      "t": 3.0,
+      "src": "/sample/frames/hero/h-06.jpg"
+    },
+    {
+      "i": 7,
+      "t": 3.5,
+      "src": "/sample/frames/hero/h-07.jpg"
+    },
+    {
+      "i": 8,
+      "t": 4.0,
+      "src": "/sample/frames/hero/h-08.jpg"
+    },
+    {
+      "i": 9,
+      "t": 4.5,
+      "src": "/sample/frames/hero/h-09.jpg"
+    },
+    {
+      "i": 10,
+      "t": 5.0,
+      "src": "/sample/frames/hero/h-10.jpg"
+    },
+    {
+      "i": 11,
+      "t": 5.5,
+      "src": "/sample/frames/hero/h-11.jpg"
+    },
+    {
+      "i": 12,
+      "t": 6.0,
+      "src": "/sample/frames/hero/h-12.jpg"
+    },
+    {
+      "i": 13,
+      "t": 6.5,
+      "src": "/sample/frames/hero/h-13.jpg"
+    },
+    {
+      "i": 14,
+      "t": 7.0,
+      "src": "/sample/frames/hero/h-14.jpg"
+    },
+    {
+      "i": 15,
+      "t": 7.5,
+      "src": "/sample/frames/hero/h-15.jpg"
+    },
+    {
+      "i": 16,
+      "t": 8.0,
+      "src": "/sample/frames/hero/h-16.jpg"
+    },
+    {
+      "i": 17,
+      "t": 8.5,
+      "src": "/sample/frames/hero/h-17.jpg"
+    },
+    {
+      "i": 18,
+      "t": 9.0,
+      "src": "/sample/frames/hero/h-18.jpg"
+    },
+    {
+      "i": 19,
+      "t": 9.5,
+      "src": "/sample/frames/hero/h-19.jpg"
+    },
+    {
+      "i": 20,
+      "t": 10.0,
+      "src": "/sample/frames/hero/h-20.jpg"
+    },
+    {
+      "i": 21,
+      "t": 10.5,
+      "src": "/sample/frames/hero/h-21.jpg"
+    },
+    {
+      "i": 22,
+      "t": 11.0,
+      "src": "/sample/frames/hero/h-22.jpg"
+    },
+    {
+      "i": 23,
+      "t": 11.5,
+      "src": "/sample/frames/hero/h-23.jpg"
+    },
+    {
+      "i": 24,
+      "t": 12.0,
+      "src": "/sample/frames/hero/h-24.jpg"
+    },
+    {
+      "i": 25,
+      "t": 12.5,
+      "src": "/sample/frames/hero/h-25.jpg"
+    }
+  ]
+}

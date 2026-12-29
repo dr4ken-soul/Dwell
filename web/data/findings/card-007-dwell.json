@@ -1,0 +1,37 @@
+{
+  "finding_id": "card-007-dwell",
+  "card_id": "card-007",
+  "kind": "dwell",
+  "verdict": "pass",
+  "measured_value": "1.3s",
+  "required_value": "1.1s",
+  "fix_text": "No change needed.",
+  "crop_survival": {
+    "9:16": true,
+    "1:1": true,
+    "4:5": true
+  },
+  "frame": "/sample/frames/cards/card-007.jpg",
+  "card": {
+    "card_id": "card-007",
+    "text": "DWELL SAMPLE",
+    "word_count": 2,
+    "first_seen_seconds": 11.6,
+    "last_seen_seconds": 12.8,
+    "dwell_seconds": 1.3,
+    "required_seconds": 1.1,
+    "bounding_box": [
+      741,
+      523,
+      1181,
+      564
+    ],
+    "ocr_confidence": 94.4,
+    "crop_survival": {
+      "9:16": true,
+      "1:1": true,
+      "4:5": true
+    },
+    "contrast_min": 15.43
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "finding_id": "card-002-dwell",
+  "card_id": "card-002",
+  "kind": "dwell",
+  "verdict": "fail",
+  "measured_value": "1.2s",
+  "required_value": "1.8s",
+  "fix_text": "Hold it 0.6s longer, or cut 2 words. 4 word(s), required 1.8s.",
+  "crop_survival": {
+    "9:16": true,
+    "1:1": true,
+    "4:5": true
+  },
+  "frame": "/sample/frames/cards/card-002.jpg",
+  "card": {
+    "card_id": "card-002",
+    "text": "Your film is ready",
+    "word_count": 4,
+    "first_seen_seconds": 2.0,
+    "last_seen_seconds": 3.1,
+    "dwell_seconds": 1.2,
+    "required_seconds": 1.8,
+    "bounding_box": [
+      736,
+      523,
+      1185,
+      573
+    ],
+    "ocr_confidence": 95.8,
+    "crop_survival": {
+      "9:16": true,
+      "1:1": true,
+      "4:5": true
+    },
+    "contrast_min": 15.44
+  }
+}

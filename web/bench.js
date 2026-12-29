@@ -1,8 +1,8 @@
-// Dwell bench: vanilla JS, WAAPI motion, no build step.
+// Dwell bench: vanilla JS, WAAPI motion, no build step. Static data layer.
 (function () {
   'use strict';
 
-  var state = { reports: [], current: null, heroTimers: [] };
+  var state = { reports: [], current: null };
 
   function $(sel) { return document.querySelector(sel); }
   function $$(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
@@ -24,13 +24,22 @@
     return node;
   }
 
-  // ---- data loading (bench = /bench endpoint, renders reports) ----
   function loadBench() {
-    return fetch('/bench').then(function (r) { return r.json(); });
+    return fetch('/data/bench.json', { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('bench data missing'); return r.json(); });
+  }
+
+  function loadReport(shareId) {
+    return fetch('/data/report.json', { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('report missing'); return r.json(); });
+  }
+
+  function loadFinding(fid) {
+    return fetch('/data/findings/' + fid + '.json', { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('finding missing'); return r.json(); });
   }
 
   function addSampleCard(li, finding) {
-    var text = finding.fix_text || '';
     li.appendChild(el('div', { class: 'finding ' + finding.verdict },
       [el('small', { text: finding.kind }), el('div', { text: finding.measured_value })]));
   }
@@ -41,7 +50,7 @@
     list.innerHTML = '';
     badge.textContent = findings ? findings.length : 0;
     if (!findings || findings.length === 0) {
-      list.appendChild(el('li', { class: 'empty', text: 'No findings yet. Drop a film in Box to analyse.' }));
+      list.appendChild(el('li', { class: 'empty', text: 'No findings yet.' }));
       return;
     }
     findings.forEach(function (f) {
@@ -87,17 +96,9 @@
   }
 
   function newCheck() {
-    if (typeof window.voidSample === 'undefined') {
-      refreshBench();
-      return;
-    }
-    // Deployed app: start a fresh check via POST /checks
-    fetch('/checks', { method: 'POST' })
-      .then(function (r) { return r.json(); })
-      .then(function (data) {
-        window.location.href = data.report_id ? '/report/' + data.report_id : '/bench';
-      })
-      .catch(function () { refreshBench(); });
+    // Deployed static build: the live agent runs on the host, so refreshing
+    // the bench re-reads the labelled sample report.
+    refreshBench();
   }
 
   function popstate() {
@@ -109,29 +110,24 @@
 
   function goBack() { history.back(); }
 
-  // ---- report view ----
   function openReport(id) {
-    fetch('/report/' + id)
-      .then(function (r) { return r.json(); })
-      .then(function (report) {
-        var c = $('#report-content');
-        c.innerHTML = '';
-        var h = el('h3', { text: report.film ? report.film.name : 'Report' });
-        var s = report.summary || { counts: {} };
-        var p = el('p', { text: 'Verdicts: ' + JSON.stringify(s.counts) });
-        c.appendChild(h); c.appendChild(p);
-        (report.findings || []).forEach(function (f) {
-          c.appendChild(el('div', { class: 'finding ' + f.verdict },
-            [el('div', { text: f.verdict.toUpperCase() + ' · ' + f.kind }),
-             el('div', { text: f.measured_value + ' (required ' + f.required_value + ')' }),
-             el('small', { text: f.fix_text })]));
-        });
-        showScreen('report');
-      })
-      .catch(function () { showScreen('bench'); });
+    loadReport(id).then(function (report) {
+      var c = $('#report-content');
+      c.innerHTML = '';
+      var h = el('h3', { text: report.film ? report.film.name : 'Report' });
+      var s = report.summary || { counts: {} };
+      var p = el('p', { text: 'Verdicts: ' + JSON.stringify(s.counts) });
+      c.appendChild(h); c.appendChild(p);
+      (report.findings || []).forEach(function (f) {
+        c.appendChild(el('div', { class: 'finding ' + f.verdict },
+          [el('div', { text: f.verdict.toUpperCase() + ' · ' + f.kind }),
+           el('div', { text: f.measured_value + ' (required ' + f.required_value + ')' }),
+           el('small', { text: f.fix_text })]));
+      });
+      showScreen('report');
+    }).catch(function () { showScreen('bench'); });
   }
 
-  // scrubber to hero frames
   function wireScrubber(heroFrames) {
     var input = $('.hero-scrubber input');
     if (!input || !heroFrames || heroFrames.length === 0) return;
@@ -157,7 +153,6 @@
     renderFindings: renderFindings
   };
 
-  // boot
   window.addEventListener('popstate', popstate);
   window.addEventListener('DOMContentLoaded', function () {
     var path = window.location.pathname;
