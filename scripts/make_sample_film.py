@@ -29,8 +29,8 @@ FRAMES = OUT / "frames_gen"
 
 W, H, FPS = 1920, 1080, 30
 
-FONT_BOLD = "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"
-FONT_REG = "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"
+FONT_BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+FONT_REG = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 
 # (start, end, text, mode) - mode: normal | lowcontrast | leftedge
 CARDS = [

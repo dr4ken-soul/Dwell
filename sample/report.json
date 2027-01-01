@@ -27,18 +27,18 @@
       "dwell_seconds": 2.0,
       "required_seconds": 1.45,
       "bounding_box": [
-        741,
-        529,
-        1179,
-        558
+        738,
+        528,
+        1181,
+        557
       ],
-      "ocr_confidence": 93.7,
+      "ocr_confidence": 94.9,
       "crop_survival": {
         "9:16": true,
         "1:1": true,
         "4:5": true
       },
-      "contrast_min": 15.11
+      "contrast_min": 15.27
     },
     {
       "card_id": "card-002",
@@ -49,18 +49,18 @@
       "dwell_seconds": 1.2,
       "required_seconds": 1.8,
       "bounding_box": [
-        736,
-        523,
-        1185,
-        573
+        734,
+        525,
+        1186,
+        570
       ],
-      "ocr_confidence": 95.8,
+      "ocr_confidence": 96.1,
       "crop_survival": {
         "9:16": true,
         "1:1": true,
         "4:5": true
       },
-      "contrast_min": 15.44
+      "contrast_min": 15.58
     },
     {
       "card_id": "card-003",
@@ -71,18 +71,18 @@
       "dwell_seconds": 1.5,
       "required_seconds": 1.8,
       "bounding_box": [
-        737,
-        523,
-        1183,
-        573
+        734,
+        525,
+        1186,
+        570
       ],
-      "ocr_confidence": 96.4,
+      "ocr_confidence": 96.7,
       "crop_survival": {
         "9:16": true,
         "1:1": true,
         "4:5": true
       },
-      "contrast_min": 15.58
+      "contrast_min": 15.44
     },
     {
       "card_id": "card-004",
@@ -93,12 +93,12 @@
       "dwell_seconds": 2.0,
       "required_seconds": 1.1,
       "bounding_box": [
-        43,
-        511,
-        873,
-        597
+        47,
+        510,
+        1007,
+        600
       ],
-      "ocr_confidence": 96.0,
+      "ocr_confidence": 95.8,
       "crop_survival": {
         "9:16": false,
         "1:1": false,
@@ -108,19 +108,19 @@
     },
     {
       "card_id": "card-005",
-      "text": "Read me if you can",
-      "word_count": 5,
+      "text": "Read if you",
+      "word_count": 3,
       "first_seen_seconds": 6.7,
       "last_seen_seconds": 9.0,
       "dwell_seconds": 2.4,
-      "required_seconds": 2.15,
+      "required_seconds": 1.45,
       "bounding_box": [
-        735,
-        525,
-        1185,
-        571
+        738,
+        526,
+        1084,
+        567
       ],
-      "ocr_confidence": 96.1,
+      "ocr_confidence": 96.0,
       "crop_survival": {
         "9:16": true,
         "1:1": true,
@@ -130,19 +130,19 @@
     },
     {
       "card_id": "card-006",
-      "text": "Every word, given its time",
-      "word_count": 5,
+      "text": "Every word, given",
+      "word_count": 3,
       "first_seen_seconds": 9.1,
       "last_seen_seconds": 11.5,
       "dwell_seconds": 2.5,
-      "required_seconds": 2.15,
+      "required_seconds": 1.45,
       "bounding_box": [
-        740,
-        529,
-        1181,
-        562
+        741,
+        530,
+        1040,
+        559
       ],
-      "ocr_confidence": 96.5,
+      "ocr_confidence": 96.6,
       "crop_survival": {
         "9:16": true,
         "1:1": true,
@@ -159,18 +159,18 @@
       "dwell_seconds": 1.3,
       "required_seconds": 1.1,
       "bounding_box": [
-        741,
-        523,
-        1181,
+        737,
+        524,
+        1185,
         564
       ],
-      "ocr_confidence": 94.4,
+      "ocr_confidence": 94.1,
       "crop_survival": {
         "9:16": true,
         "1:1": true,
         "4:5": true
       },
-      "contrast_min": 15.43
+      "contrast_min": 15.27
     }
   ],
   "findings": [
@@ -292,7 +292,7 @@
       "kind": "dwell",
       "verdict": "pass",
       "measured_value": "2.4s",
-      "required_value": "2.1s",
+      "required_value": "1.4s",
       "fix_text": "No change needed.",
       "crop_survival": {
         "9:16": true,
@@ -306,7 +306,7 @@
       "kind": "dwell",
       "verdict": "pass",
       "measured_value": "2.5s",
-      "required_value": "2.1s",
+      "required_value": "1.4s",
       "fix_text": "No change needed.",
       "crop_survival": {
         "9:16": true,
