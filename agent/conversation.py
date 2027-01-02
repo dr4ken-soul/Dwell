@@ -64,7 +64,8 @@ class GroqConnector:
             raise GroqError("auth", "Groq is not connected.")
         req = request.Request(
             GROQ_MODELS_API,
-            headers={"Authorization": f"Bearer {self.api_key}"},
+            headers={"Authorization": f"Bearer {self.api_key}",
+                     "User-Agent": "Dwell/1.0 (bench assistant)"},
             method="GET",
         )
         try:
@@ -123,6 +124,7 @@ class GroqConnector:
             headers={
                 "Authorization": f"Bearer {self.api_key}",
                 "Content-Type": "application/json",
+                "User-Agent": "Dwell/1.0 (bench assistant)",
             },
             method="POST",
         )
