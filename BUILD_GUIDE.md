@@ -559,10 +559,10 @@ Complete every item before 09:00 Lagos on 2 Jan 2027. Submission requires a
 code link, a demo and a short description, with the demo posted publicly
 tagging @flydotio, per the official Hack-mas page checked on 2026-12-28.
 
-- [ ] Code link: public repo dr4ken-soul/Dwell on main opens for a judge with
+- [x] Code link: public repo dr4ken-soul/Dwell on main opens for a judge with
   no login, README explains what Dwell does, how the agent runs on the
   Sprite, how the Box connector is used, and how to read the sample report.
-- [ ] Live product: Sprite awake or waking honestly, sample report reachable,
+- [x] Live product: Sprite awake or waking honestly, sample report reachable,
   share link opens read-only, Box loop proven live within the credit window.
 - [ ] Demo video: shows Box drop, analysis stages, verdict with planted faults
   caught, reel scrub, crop switch, conversation answer citing values, share
