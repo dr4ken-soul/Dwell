@@ -13,7 +13,7 @@ before 09:00 Lagos. Sample content is labelled sample everywhere.
 ## Code link
 
 - Repo: https://github.com/dr4ken-soul/Dwell (public, branch main)
-- Latest commit hash on main: 9b0ae22
+- Latest commit: see the head of main in the repo (updates on every push)
 - Key files: server.py, agent/ (measure, verdict, conversation, intake,
   store, runner, report, box), web/ (bench.css, bench.js), fly/README.md
 
@@ -70,7 +70,7 @@ X or Reddit. Nothing is posted yet.
 - [x] Keyboard pass (all controls focusable, 2px accent focus ring)
 - [x] No em dashes anywhere
 - [x] Sample film labelled sample in product and docs
-- [x] Final commit pushed to main: 9b0ae22
+- [x] Final commit pushed to main (see repo head)
 - [ ] Demo video: user chose not to create one
 - [ ] Demo post: draft ready, awaiting Paul's exact wording approval
 - [ ] Submission form: needs code link, demo link, description entered and
