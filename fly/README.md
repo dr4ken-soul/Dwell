@@ -19,3 +19,7 @@
 # Live URL:
 #   https://http--dwell--default--web3-psycho.sprites.app  (public, HTTP 200)
 #   https://dwell-cax6h.sprites.app
+#
+# Sprites connectors: https://fly.io/dashboard/web3-psycho/sprites/connectors/new
+#   (Box connector for the live intake loop is the one to set up; the
+#   credential stays off the Sprite).

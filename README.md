@@ -68,7 +68,14 @@ Run the acceptance test to verify:
 
 ## Live demo
 
-https://dwell-bench.vercel.app
+- Fly Sprite (agent + bench): https://dwell-cax6h.sprites.app
+- Vercel frontend: https://dwell-bench.vercel.app
+
+## Submission pack
+
+See SUBMISSION.md for the judge demo URL, code link, demo post draft, short
+description and final checklist. Research, texture licence and measured
+contrast records live in RESEARCH.md, TEXTURE_LICENCE.md and CONTRAST_LOG.md.
 
 ## Contributing
 
