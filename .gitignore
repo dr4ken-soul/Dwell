@@ -36,3 +36,6 @@ sample/*.avi
 sample/generated/
 .vercel
 .env*
+
+# Runtime share revoke state (never commit)
+.share-state.json

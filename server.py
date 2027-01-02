@@ -38,6 +38,28 @@ def _sample_data() -> dict:
         return {}
 
 
+SHARE_STATE = ROOT / ".share-state.json"
+
+
+def _load_share_state() -> dict:
+    if SHARE_STATE.exists():
+        try:
+            return json.loads(SHARE_STATE.read_text())
+        except Exception:
+            pass
+    return {}
+
+
+def _share_revoked(share_id: str) -> bool:
+    return _load_share_state().get("revoked", {}).get(share_id, False)
+
+
+def _revoke_share(share_id: str) -> None:
+    state = _load_share_state()
+    state.setdefault("revoked", {})[share_id] = True
+    SHARE_STATE.write_text(json.dumps(state, indent=2))
+
+
 def _json_bytes(data) -> bytes:
     return json.dumps(data, indent=2).encode("utf-8")
 
@@ -128,6 +150,9 @@ class DwellHandler(SimpleHTTPRequestHandler):
             }]
             return self._send_json(sample)
         if path.startswith("/report/") or path.startswith("/share/") or path.startswith("/r/"):
+            share_id = path.rstrip("/").split("/")[-1]
+            if share_id and _share_revoked(share_id):
+                return self._send_html("revoked.html", HTTPStatus.GONE)
             return self._send_html("index.html")
         if path == "/history" or path == "/setup":
             return self._send_html("index.html")
@@ -228,6 +253,15 @@ class DwellHandler(SimpleHTTPRequestHandler):
                 "report_id": "sample",
                 "message": "Labelled sample report (live agent runs on the host).",
             })
+        if path.startswith("/api/share/") and path.endswith("/revoke"):
+            if not self._owner_guard():
+                return None
+            share_id = path[len("/api/share/"):-len("/revoke")].strip("/")
+            if not share_id:
+                return self._send_json({"error": "bad_request", "message": "A share id is required."},
+                                       HTTPStatus.BAD_REQUEST)
+            _revoke_share(share_id)
+            return self._send_json({"ok": True, "share_id": share_id, "state": "revoked"})
         self.send_error(HTTPStatus.METHOD_NOT_ALLOWED)
 
 

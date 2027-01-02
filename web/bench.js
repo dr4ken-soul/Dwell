@@ -281,6 +281,9 @@
       $('#btn-revoke').classList.add('hidden');
     } else {
       $('#btn-share').classList.remove('hidden');
+      if (state.ownerToken) {
+        $('#btn-revoke').classList.remove('hidden');
+      }
     }
   }
 
@@ -422,6 +425,7 @@
 
     wireShare();
     wireRecheck();
+    wireRevoke();
     wireConversationForm();
   }
 
@@ -480,6 +484,31 @@
             window.alert('Could not start a re-check. The connector is unavailable right now.');
           });
       }
+    });
+  }
+
+  function wireRevoke() {
+    var btn = $('#btn-revoke');
+    if (!btn || btn.getAttribute('data-wired')) return;
+    btn.setAttribute('data-wired', '1');
+    btn.addEventListener('click', function () {
+      var id = (state.report && state.report.share_id) || 'sample';
+      if (!state.ownerToken) {
+        window.alert('Owner token required to revoke a share. Open /?owner=<token>.');
+        return;
+      }
+      if (!window.confirm('Revoke the share link /r/' + id + '? It will stop working immediately.')) return;
+      var q = '?owner=' + encodeURIComponent(state.ownerToken);
+      fetch('/api/share/' + encodeURIComponent(id) + '/revoke' + q, { method: 'POST' })
+        .then(function (r) { if (!r.ok) throw new Error('failed ' + r.status); return r.json(); })
+        .then(function () {
+          btn.textContent = 'Share revoked';
+          btn.disabled = true;
+          window.alert('Share /r/' + id + ' is revoked. The link now returns 410 Gone.');
+        })
+        .catch(function () {
+          window.alert('Could not revoke the share. Check your owner token and try again.');
+        });
     });
   }
 
